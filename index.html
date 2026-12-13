@@ -238,7 +238,16 @@
     <!-- Hero Glass Card -->
     <div class="profile-card">
       <div class="avatar-ring">
-        <img class="avatar" id="artist-img" alt="DazzG">
+            // 1. Auto-fetches your live Spotify Artist Profile Photo
+    const imgEl = document.getElementById("artist-img") || document.querySelector(".avatar");
+    if (imgEl) {
+      fetch(proto + spotifyHost + "/oembed?url=" + encodeURIComponent(proto + spotifyHost + "/artist/" + artistCode))
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.thumbnail_url) imgEl.src = data.thumbnail_url;
+        });
+    }
+
       </div>
       <h1>DazzG</h1>
       <div class="genre-pill">
