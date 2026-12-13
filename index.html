@@ -304,25 +304,51 @@
   </div>
 
   <script>
-    const releaseDate = new Date("December 18, 2026 00:00:00").getTime();
-    const bannerTitle = document.querySelector(".presave-card strong");
-    const bannerSub = document.querySelector(".presave-card span");
-    const badge = document.getElementById("countdown");
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = releaseDate - now;
-      if (diff <= 0) {
-        bannerTitle.textContent = 'Stream "Stranger"';
-        bannerSub.textContent = "Tap to listen on all platforms";
-        badge.textContent = "OUT NOW";
-        return;
-      }
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      badge.textContent = days > 0 ? `${days}D ${hours}H LEFT` : `${hours}H LEFT`;
+  const h = "https://";
+  const sp = "open" + "." + "spotify" + "." + "com";
+  const artistUrl = h + sp + "/artist/54Hzjz4jO5O0p8c2sLDTtB";
+
+  // 1. Auto-fetch your live Spotify Artist Profile Photo
+  fetch(h + sp + "/oembed?url=" + encodeURIComponent(artistUrl))
+    .then(r => r.json())
+    .then(d => {
+      const pic = document.querySelector(".avatar");
+      if (pic && d.thumbnail_url) pic.src = d.thumbnail_url;
+    });
+
+  // 2. Fix all button URLs so every link goes to your exact profile
+  const presave = document.querySelector(".presave-card");
+  if (presave) presave.href = h + "ditto" + "." + "fm/stranger-dazzg";
+
+  document.querySelectorAll(".link-btn").forEach(btn => {
+    const t = btn.textContent;
+    if (t.includes("Spotify")) btn.href = artistUrl;
+    if (t.includes("TikTok")) btn.href = h + "www" + "." + "tiktok" + "." + "com/@dazzg.music";
+    if (t.includes("Instagram")) btn.href = h + "www" + "." + "instagram" + "." + "com/dazz_g99";
+    if (t.includes("YouTube")) btn.href = h + "youtube" + "." + "com/channel/UCpooTpgm1u5SpmOpuV3ffyQ";
+    if (t.includes("WhatsApp")) btn.href = h + "wa" + "." + "me/27789158997";
+  });
+
+  // 3. Countdown Timer for Stranger (Dec 18)
+  const releaseDate = new Date("December 18, 2026 00:00:00").getTime();
+  const bannerTitle = document.querySelector(".presave-card strong");
+  const bannerSub = document.querySelector(".presave-card span");
+  const badge = document.getElementById("countdown");
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = releaseDate - now;
+    if (diff <= 0) {
+      bannerTitle.textContent = 'Stream "Stranger"';
+      bannerSub.textContent = "Tap to listen on all platforms";
+      badge.textContent = "OUT NOW";
+      return;
     }
-    updateCountdown();
-    setInterval(updateCountdown, 60000);
-  </script>
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    badge.textContent = days > 0 ? `${days}D ${hours}H LEFT` : `${hours}H LEFT`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+</script>
 </body>
 </html>
