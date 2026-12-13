@@ -239,16 +239,7 @@
     <div class="profile-card">
       <div class="avatar-ring">
       <img class="avatar" id="spotify artist-img" alt="DazzG">
-      </div>
-          // 1. Auto-fetches your live Spotify Artist Profile Photo
-    const imgEl = document.getElementById("artist-img") || document.querySelector(".avatar");
-    if (imgEl) {
-      fetch(proto + spotifyHost + "/oembed?url=" + encodeURIComponent(proto + spotifyHost + "/artist/" + artistCode))
-        .then(res => res.json())
-        .then(data => {
-          if (data && data.thumbnail_url) imgEl.src = data.thumbnail_url;
-        });
-    }
+      </div
 
       <div class="genre-pill">
         <span class="eq"><span></span><span></span><span></span></span>
